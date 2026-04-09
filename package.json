@@ -13,7 +13,9 @@
     "dev:frontend": "turbo run dev --filter=frontend",
     "lint:backend": "turbo run lint --filter=backend",
     "lint:frontend": "turbo run lint --filter=frontend",
-    "test:backend": "turbo run test --filter=backend"
+    "test:backend": "turbo run test --filter=backend",
+    "types:api": "pnpm --filter frontend run api:types",
+    "types:api:3000": "pnpm --filter frontend run api:types:3000"
   },
   "devDependencies": {
     "turbo": "^2.5.8"

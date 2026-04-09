@@ -49,6 +49,8 @@ pnpm test:backend
 
 ```bash
 pnpm --filter frontend run api:types
+# or
+make api-types
 ```
 
 ## Backend Docker shortcuts

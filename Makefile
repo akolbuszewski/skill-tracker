@@ -1,4 +1,4 @@
-.PHONY: help up down restart logs api-shell psql generate generate-host generate-all migrate reset test build lint format studio
+.PHONY: help up down restart logs api-shell psql generate generate-host generate-all api-types api-types-3000 migrate reset test build lint format studio
 
 COMPOSE_FILE = apps/backend/docker-compose.yml
 
@@ -13,6 +13,8 @@ help:
 	@echo "  make generate   - prisma generate (in api container)"
 	@echo "  make generate-host - prisma generate (on host, for IDE types)"
 	@echo "  make generate-all  - generate in container + host"
+	@echo "  make api-types    - generate frontend types from backend Swagger (:3001)"
+	@echo "  make api-types-3000 - generate frontend types from backend Swagger (:3000)"
 	@echo "  make migrate    - prisma migrate dev (NAME=...)"
 	@echo "  make reset      - prisma migrate reset (DANGEROUS)"
 	@echo "  make test       - run jest on host"
@@ -42,6 +44,12 @@ generate-host:
 	pnpm --filter backend run db:generate
 
 generate-all: generate generate-host
+
+api-types:
+	pnpm --filter frontend run api:types
+
+api-types-3000:
+	pnpm --filter frontend run api:types:3000
 
 create-migration:
 	docker compose -f $(COMPOSE_FILE) exec api pnpm --filter backend run db:migrate -- --name $(NAME)
