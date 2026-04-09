@@ -18,8 +18,8 @@ services:
 
   api:
     build:
-      context: .
-      dockerfile: Dockerfile.dev
+      context: ../..
+      dockerfile: apps/backend/Dockerfile.dev
     container_name: skill-backend-api
     env_file:
       - .env
@@ -28,13 +28,15 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: development
+      CI: "true"
       DATABASE_URL: postgresql://postgres:postgres@postgres:5432/skill_trainer?schema=public
     ports:
       - "3000:3000"
     volumes:
-      - ./:/app
-      - /app/node_modules
-    command: sh -c "npm install && npm run db:generate && npm run start:dev"
+      - ../../:/workspace
+      - /workspace/node_modules
+      - /workspace/apps/backend/node_modules
+    command: sh -c "pnpm install --frozen-lockfile --config.confirmModulesPurge=false && pnpm --filter backend run db:generate && pnpm --filter backend run start:dev"
 
 volumes:
   postgres_data:

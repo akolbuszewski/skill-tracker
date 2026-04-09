@@ -1,5 +1,7 @@
 .PHONY: help up down restart logs api-shell psql generate generate-host generate-all migrate reset test build lint format studio
 
+COMPOSE_FILE = apps/backend/docker-compose.yml
+
 help:
 	@echo "Common targets:"
 	@echo "  make up         - start postgres + api (dev)"
@@ -16,51 +18,51 @@ help:
 	@echo "  make test       - run jest on host"
 
 up:
-	docker compose up --build
+	docker compose -f $(COMPOSE_FILE) up --build
 
 down:
-	docker compose down
+	docker compose -f $(COMPOSE_FILE) down
 
 restart:
-	docker compose restart
+	docker compose -f $(COMPOSE_FILE) restart
 
 logs:
-	docker compose logs -f api
+	docker compose -f $(COMPOSE_FILE) logs -f api
 
 api-shell:
-	docker compose exec api sh
+	docker compose -f $(COMPOSE_FILE) exec api sh
 
 psql:
-	docker compose exec postgres psql -U postgres -d skill_trainer
+	docker compose -f $(COMPOSE_FILE) exec postgres psql -U postgres -d skill_trainer
 
 generate:
-	docker compose exec api npm run db:generate
+	docker compose -f $(COMPOSE_FILE) exec api pnpm --filter backend run db:generate
 
 generate-host:
-	npm run db:generate
+	pnpm --filter backend run db:generate
 
 generate-all: generate generate-host
 
 create-migration:
-	docker compose exec api npm run db:migrate -- --name $(NAME)
+	docker compose -f $(COMPOSE_FILE) exec api pnpm --filter backend run db:migrate -- --name $(NAME)
 
 migrate:
-	docker compose exec api npm run db:migrate:deploy
+	docker compose -f $(COMPOSE_FILE) exec api pnpm --filter backend run db:migrate:deploy
 
 reset:
-	docker compose exec api npm run db:reset
+	docker compose -f $(COMPOSE_FILE) exec api pnpm --filter backend run db:reset
 
 studio:
-	docker compose exec api npm run db:studio -- --hostname 0.0.0.0 --port 5555
+	docker compose -f $(COMPOSE_FILE) exec api pnpm --filter backend run db:studio -- --hostname 0.0.0.0 --port 5555
 
 test:
-	npm test
+	pnpm --filter backend run test
 
 build:
-	npm run build
+	pnpm --filter backend run build
 
 lint:
-	npm run lint
+	pnpm --filter backend run lint
 
 format:
-	npm run format
+	pnpm --filter backend run format

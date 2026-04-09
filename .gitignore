@@ -16,3 +16,4 @@ apps/*/node_modules/
 apps/*/.next/
 apps/*/dist/
 apps/*/coverage/
+.pnpm-store/

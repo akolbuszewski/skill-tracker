@@ -50,3 +50,13 @@ pnpm test:backend
 ```bash
 pnpm --filter frontend run api:types
 ```
+
+## Backend Docker shortcuts
+
+From the repository root:
+
+```bash
+make up
+make down
+make logs
+```
