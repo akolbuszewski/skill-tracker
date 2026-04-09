@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/app-shell";
+import { AuthProvider } from "@/components/providers/auth-provider";
 import { ToastProvider } from "@/components/ui/toast";
 
 const kaizenSans = Noto_Sans_JP({
@@ -32,8 +33,10 @@ export default function RootLayout({
       className={`${kaizenSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <AppShell>{children}</AppShell>
-        <ToastProvider />
+        <AuthProvider>
+          <AppShell>{children}</AppShell>
+          <ToastProvider />
+        </AuthProvider>
       </body>
     </html>
   );

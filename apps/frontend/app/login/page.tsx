@@ -1,21 +1,26 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { signIn, useSession } from "next-auth/react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { authApi } from "@/lib/auth/auth-api";
-import { authTokenStore } from "@/lib/auth/token-store";
-
 export default function LoginPage() {
   const router = useRouter();
+  const { status } = useSession();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (status === "authenticated") {
+      router.replace("/");
+    }
+  }, [router, status]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -23,16 +28,21 @@ export default function LoginPage() {
     setIsSubmitting(true);
 
     try {
-      const data = await authApi.login({ email, password });
-      authTokenStore.setToken(data.token);
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      });
+
+      if (result?.error) {
+        setErrorMessage("Invalid email or password.");
+        return;
+      }
+
       toast.success("Logged in successfully");
       router.replace("/");
-    } catch (error) {
-      if (error instanceof Error && error.message === "REQUEST_FAILED") {
-        setErrorMessage("Invalid email or password.");
-      } else {
-        setErrorMessage("Unable to connect to the API.");
-      }
+    } catch {
+      setErrorMessage("Unable to connect to the API.");
     } finally {
       setIsSubmitting(false);
     }

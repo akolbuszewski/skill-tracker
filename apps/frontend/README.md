@@ -47,6 +47,16 @@ Generated file:
 
 - `packages/types/src/skill-backend.ts`
 
+## Authentication (Auth.js / NextAuth)
+
+Set local env variables in `apps/frontend/.env.local`:
+
+```bash
+NEXT_PUBLIC_API_BASE_URL=http://localhost:3000
+AUTH_API_BASE_URL=http://localhost:3000
+NEXTAUTH_SECRET=replace-with-a-long-random-secret
+```
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
