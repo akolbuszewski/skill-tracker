@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
+import { authApi } from "@/lib/auth/auth-api";
+import { authSession } from "@/lib/auth/session";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -24,6 +27,48 @@ const navItems = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const isPublicRoute = pathname === "/login";
+  const [isHydrated, setIsHydrated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    setIsHydrated(true);
+    setIsAuthenticated(authSession.isAuthenticated());
+  }, []);
+
+  useEffect(() => {
+    if (!isAuthenticated && !isPublicRoute) {
+      router.replace("/login");
+      return;
+    }
+
+    if (isAuthenticated && isPublicRoute) {
+      router.replace("/");
+    }
+  }, [isAuthenticated, isPublicRoute, router]);
+
+  useEffect(() => {
+    if (!isAuthenticated || isPublicRoute) {
+      return;
+    }
+
+    authApi.getProfileStatus().catch(() => {
+      // 401 handling is centralized in authApi.
+    });
+  }, [isAuthenticated, isPublicRoute]);
+
+  if (!isHydrated) {
+    return null;
+  }
+
+  if (isPublicRoute) {
+    return <main className="page-container page-grid py-6 md:py-8">{children}</main>;
+  }
+
+  if (!isAuthenticated) {
+    return null;
+  }
 
   return (
     <div className="min-h-dvh bg-background">
@@ -46,6 +91,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
+            <Button variant="ghost" onClick={() => authSession.logout()}>
+              Logout
+            </Button>
           </nav>
 
           <div className="md:hidden">
@@ -73,6 +121,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       </Link>
                     </DrawerClose>
                   ))}
+                  <DrawerClose asChild>
+                    <Button variant="ghost" className="justify-start" onClick={() => authSession.logout()}>
+                      Logout
+                    </Button>
+                  </DrawerClose>
                 </div>
               </DrawerContent>
             </Drawer>

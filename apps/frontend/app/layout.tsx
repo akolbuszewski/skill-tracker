@@ -31,7 +31,7 @@ export default function RootLayout({
       lang="en"
       className={`${kaizenSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <AppShell>{children}</AppShell>
         <ToastProvider />
       </body>
