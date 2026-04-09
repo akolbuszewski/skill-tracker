@@ -1,0 +1,21 @@
+{
+  "name": "skil-trainer",
+  "private": true,
+  "packageManager": "pnpm@10.18.3",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "build:backend": "turbo run build --filter=backend",
+    "build:frontend": "turbo run build --filter=frontend",
+    "dev:backend": "turbo run dev --filter=backend",
+    "dev:frontend": "turbo run dev --filter=frontend",
+    "lint:backend": "turbo run lint --filter=backend",
+    "lint:frontend": "turbo run lint --filter=frontend",
+    "test:backend": "turbo run test --filter=backend"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.8"
+  }
+}

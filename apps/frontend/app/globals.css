@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f4f2;
+  --foreground: #1f1f1d;
+  --surface: #fcfcfa;
+  --surface-foreground: #222220;
+  --muted: #e9e8e4;
+  --muted-foreground: #66645f;
+  --border: #d8d6d0;
+  --input: #d8d6d0;
+  --ring: #4b4a46;
+  --primary: #2f2e2b;
+  --primary-foreground: #f7f6f3;
+  --secondary: #e2e1dc;
+  --secondary-foreground: #2b2a27;
+  --accent: #e8e7e3;
+  --accent-foreground: #2b2a27;
+  --danger: #8c3b32;
+  --danger-foreground: #f8f4ef;
+  --radius: 0.35rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --radius-sm: calc(var(--radius) - 0.35rem);
+  --radius-md: calc(var(--radius) - 0.15rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #161614;
+    --foreground: #ecebe6;
+    --surface: #1d1d1a;
+    --surface-foreground: #ecebe6;
+    --muted: #262623;
+    --muted-foreground: #a7a59d;
+    --border: #32312c;
+    --input: #32312c;
+    --ring: #b2afa5;
+    --primary: #e6e4dd;
+    --primary-foreground: #1d1d1a;
+    --secondary: #2a2925;
+    --secondary-foreground: #dedcd4;
+    --accent: #2a2925;
+    --accent-foreground: #dedcd4;
+    --danger: #c97868;
+    --danger-foreground: #2b1713;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+@utility touch-target {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+@utility page-container {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+@utility page-grid {
+  display: grid;
+  gap: 1rem;
+}

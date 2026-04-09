@@ -1,0 +1,18 @@
+# Root workspace
+node_modules/
+.turbo/
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# OS / IDE
+.DS_Store
+.idea/
+
+# App outputs
+apps/*/node_modules/
+apps/*/.next/
+apps/*/dist/
+apps/*/coverage/
